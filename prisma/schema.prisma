@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Bahan {
+  id       Int    @id @default(autoincrement())
+  imageUrl String
+  caption  String
+}
+
+model User {
+  id     Int    @id @default(autoincrement())
+  number String @unique
+  chat   Chat[]
+}
+
+model Chat {
+  id     Int    @id @default(autoincrement())
+  text   String
+  userId Int
+  user   User   @relation(fields: [userId], references: [id])
+}
+
+model Filter {
+  id   Int    @id @default(autoincrement())
+  text String @unique
+}
+model UserTelegram{ 
+  id Int @id @default(autoincrement())
+  user_id Int @unique
+  name String ?
+  post Post[]
+}
+model Post{
+  id Int @id @default(autoincrement())
+  text String 
+  imageUrl String ?
+  userId Int
+  userTelegram UserTelegram @relation(fields: [userId],references: [id])
+}
